@@ -1,45 +1,3 @@
-"""
-Voice‑Activated Chatbot
-=======================
-
-This Python script demonstrates a simple voice‑activated chatbot.  It listens to
-the user’s speech through the microphone, uses speech‑to‑text to convert the
-audio into text, processes the query, and replies using text‑to‑speech.  If an
-OpenAI API key is provided the bot can call ChatGPT to answer arbitrary
-questions; otherwise it falls back to a small set of predefined answers.  The
-script also recognises special commands such as telling jokes, playing a
-birthday song, and playing a sample song.
-
-Dependencies
-------------
-
-Before running this script you need to install a few Python packages.  On
-Google Colab you can add a cell with the following code before running the
-script:
-
-```python
-!pip install speechrecognition pyttsx3 pyjokes playsound==1.2.2 openai
-```
-
-On a local machine you can install the same packages using pip in a terminal:
-
-```sh
-pip install speechrecognition pyttsx3 pyjokes playsound==1.2.2 openai
-```
-
-If you don’t want to use ChatGPT leave the `api_key` argument as `None`.  To
-enable ChatGPT responses sign up at https://platform.openai.com and create an
-API key; then pass it into the `main()` function.
-
-Usage
------
-
-Run the script from a Python interpreter.  The bot will greet you, ask your
-name, and then listen for questions.  Say “stop” to exit.  If you are unable
-to use a microphone set the global `use_voice` flag to `False` so that the
-script prompts you to type your questions instead of listening.
-"""
-
 import os
 import time
 import importlib
@@ -73,23 +31,17 @@ except ImportError:
         "Please install the 'playsound' package: pip install playsound==1.2.2"
     )
 
-# OpenAI is optional.  It is imported inside functions when used.
-
-# Set this flag to False to disable microphone and speaker usage.
 use_voice: bool = True
 
-# Initialise speech recogniser and TTS engine
 recogniser = sr.Recognizer()
 tts_engine = pyttsx3.init()
 
-# Choose a voice (female if available)
 for voice in tts_engine.getProperty("voices"):
     if "female" in voice.name.lower():
         tts_engine.setProperty("voice", voice.id)
         break
 tts_engine.setProperty("rate", 150)
 
-# Predefined question‑answer pairs used when ChatGPT is not available
 predefined_answers: dict[str, str] = {
     "what is your name": "I am your friendly AI assistant.",
     "who created you": "I was created by a student using Python and AI.",
@@ -198,7 +150,6 @@ def respond_to_query(query: str, api_key: str | None, user_name: str) -> None:
         handle_play_song()
         return
 
-    # ChatGPT fallback
     if api_key:
         response = get_chatgpt_response(query, api_key)
     else:
@@ -240,5 +191,5 @@ def main(api_key: str | None = None) -> None:
 
 
 if __name__ == "__main__":
-    # To use ChatGPT, replace None with your OpenAI API key, e.g. "sk-..."
+   
     main(api_key=None)
